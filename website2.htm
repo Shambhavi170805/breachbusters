@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Amazon Sign-In Simulation</title>
+    <style>
+        body {
+            background: #f3f3f3;
+            font-family: Arial, sans-serif;
+        }
+        .amazon-container {
+            background: #fff;
+            max-width: 350px;
+            margin: 60px auto;
+            padding: 2rem 2.5rem 1.5rem 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid #ddd;
+        }
+        .amazon-logo {
+            display: block;
+            margin: 0 auto 1.5rem auto;
+            width: 120px;
+        }
+        h2 {
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin-bottom: 1.2rem;
+            color: #111;
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        label {
+            font-weight: 500;
+            font-size: 1rem;
+            color: #333;
+        }
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 0.6rem;
+            margin-top: 0.3rem;
+            border: 1px solid #a6a6a6;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        button {
+            background: #ffd814;
+            color: #111;
+            border: 1px solid #fcd200;
+            padding: 0.7rem 0;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+            font-weight: 500;
+            margin-top: 0.5rem;
+        }
+        button:hover {
+            background: #f7ca00;
+        }
+        .help-link {
+            color: #0066c0;
+            font-size: 0.95rem;
+            text-decoration: none;
+            margin-top: 1rem;
+            display: block;
+        }
+        .result {
+            margin-top: 1.2rem;
+            color: #008a00;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="amazon-container">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" class="amazon-logo">
+        <h2>Sign-In</h2>
+        <form id="amazonForm">
+            <div class="form-group">
+                <label for="email">Email or mobile phone number</label>
+                <input type="text" id="email" name="email" autocomplete="off" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Amazon password</label>
+                <input type="password" id="password" name="password" autocomplete="off" required>
+            </div>
+            <button type="submit">Sign-In</button>
+        </form>
+        <a href="#" class="help-link">Need help?</a>
+        <div id="result" class="result"></div>
+    </div>
+    <script>
+        // Simulate storing credentials for ML analysis
+        const amazonCredentials = [];
+
+        document.getElementById('amazonForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            amazonCredentials.push({ email, password });
+
+            document.getElementById('result').textContent =
+                "Sign-in attempt logged for simulation. Credentials stored for ML analysis.";
+
+            // For demonstration, log to console
+            console.log("Amazon credentials log:", amazonCredentials);
+        });
+    </script>
+</body>
+</html>

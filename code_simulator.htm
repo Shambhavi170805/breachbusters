@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Website Link Checker</title>
+    <style>
+        body {
+            background: #f7f7f7;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .checker-container {
+            background: #fff;
+            padding: 2rem 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            min-width: 350px;
+        }
+        h2 {
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        label {
+            font-weight: 500;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 0.5rem;
+            margin-top: 0.3rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background: #007bff;
+            color: #fff;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .result {
+            margin-top: 1.2rem;
+            color: #222;
+            font-size: 1rem;
+            background: #f9f9f9;
+            padding: 1rem;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            white-space: pre-wrap;
+        }
+        .suspicious {
+            color: #c0392b;
+            font-weight: bold;
+        }
+        .genuine {
+            color: #27ae60;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="checker-container">
+        <h2>Website Link Checker</h2>
+        <form id="linkForm">
+            <div class="form-group">
+                <label for="urlInput">Enter website link:</label>
+                <input type="text" id="urlInput" name="urlInput" autocomplete="off" required>
+            </div>
+            <button type="submit">Check Link</button>
+        </form>
+        <div id="result" class="result"></div>
+    </div>
+    <script>
+        function getDomain(url) {
+            try {
+                let u = new URL(url);
+                return u.hostname;
+            } catch {
+                return null;
+            }
+        }
+
+        function hasIpAddress(domain) {
+            // Simple check for IPv4 addresses
+            return /^\d{1,3}(\.\d{1,3}){3}$/.test(domain);
+        }
+
+        function countSubdomains(domain) {
+            return domain.split('.').length - 2;
+        }
+
+        function isSuspicious(url, domain) {
+            let suspicious = false;
+            let reasons = [];
+            if (url.length > 75) {
+                suspicious = true;
+                reasons.push("URL length is very long.");
+            }
+            if (hasIpAddress(domain)) {
+                suspicious = true;
+                reasons.push("Domain is an IP address.");
+            }
+            if (countSubdomains(domain) > 2) {
+                suspicious = true;
+                reasons.push("Too many subdomains.");
+            }
+            if (!/^https?:\/\//.test(url)) {
+                suspicious = true;
+                reasons.push("URL does not start with http or https.");
+            }
+            if (/(@|%40)/.test(url)) {
+                suspicious = true;
+                reasons.push("URL contains '@' symbol.");
+            }
+            return { suspicious, reasons };
+        }
+
+        document.getElementById('linkForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const url = document.getElementById('urlInput').value.trim();
+            const domain = getDomain(url);
+
+            let output = `URL: ${url}\n`;
+            output += `URL Length: ${url.length}\n`;
+
+            if (domain) {
+                output += `Domain: ${domain}\n`;
+                output += `Subdomain Count: ${countSubdomains(domain)}\n`;
+                output += `Domain is IP: ${hasIpAddress(domain) ? "Yes" : "No"}\n`;
+            } else {
+                output += "Domain: Invalid URL\n";
+            }
+
+            const check = isSuspicious(url, domain || "");
+            if (check.suspicious) {
+                output += `\n<span class="suspicious">Suspicious Link!</span>\nReasons:\n- ${check.reasons.join('\n- ')}`;
+            } else {
+                output += `\n<span class="genuine">Likely Genuine Link.</span>`;
+            }
+
+            document.getElementById('result').innerHTML = output;
+        });
+    </script>
+</body>
+</html>

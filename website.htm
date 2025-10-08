@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Phishing Simulation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f7f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .phish-container {
+            background: #fff;
+            padding: 2rem 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            min-width: 350px;
+        }
+        h2 {
+            margin-bottom: 1.5rem;
+            color: #c0392b;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        label {
+            font-weight: 500;
+        }
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 0.5rem;
+            margin-top: 0.3rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background: #e74c3c;
+            color: #fff;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        button:hover {
+            background: #c0392b;
+        }
+        .hint {
+            color: #888;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        .result {
+            margin-top: 1rem;
+            color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="phish-container">
+        <h2>Login to Your Account</h2>
+        <div class="hint">
+            <em>Note: This page contains intentional mistakes for phishing simulation.</em>
+        </div>
+        <form id="phishForm">
+            <div class="form-group">
+                <label for="username">User Name:</label>
+                <!-- Mistake: Asking for 'User Name' instead of 'Email' -->
+                <input type="text" id="username" name="username" autocomplete="off" required>
+            </div>
+            <div class="form-group">
+                <label for="passwrd">Passwrd:</label>
+                <!-- Mistake: Misspelled 'Password' as 'Passwrd' -->
+                <input type="password" id="passwrd" name="passwrd" autocomplete="off" required>
+            </div>
+            <button type="submit">Logn</button>
+            <!-- Mistake: Misspelled 'Login' as 'Logn' -->
+        </form>
+        <div id="result" class="result"></div>
+    </div>
+    <script>
+        document.getElementById('phishForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Simulate storing the mistake in a database (here, just show a message)
+            document.getElementById('result').textContent =
+                "Suspicious login attempt detected. Mistakes have been logged for ML analysis.";
+            // In a real app, send data to backend/database for ML training
+        });
+    </script>
+</body>
+</html>
